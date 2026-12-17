@@ -3,15 +3,8 @@ const s=JSON.parse(localStorage.getItem(key)||"null")??{wood:2840,iron:1720,army
 const names=["Jarl Konağı","Demirhane","Savaşçı Salonu","Kereste"]
 const modal=document.querySelector("dialog")!
 const panel=document.querySelector("section")!
-const pins=[[49,46],[18,45],[78,57],[36,69]].map(([x,y],i)=>{
- const b=document.createElement("button")
- b.className="pin"
- b.style.left=x+"%"
- b.style.top=y+"%"
- b.onclick=()=>building(i)
- document.querySelector("main")!.append(b)
- return b
-})
+import {village} from "./map"
+const pins=village(building)
 function render(){
  const ticks=Math.min(720,Math.floor((Date.now()-s.time)/10000))
  if(ticks>0){
@@ -23,8 +16,8 @@ function render(){
  const [wood,iron]=document.querySelectorAll("output")
  wood.value=s.wood.toLocaleString("tr-TR")
  iron.value=s.iron.toLocaleString("tr-TR")
- document.querySelector("#stats")!.textContent="Odun "+wood.value+" · Demir "+iron.value+" · Akıncı "+s.army
- pins.forEach((b,i)=>b.textContent=(innerWidth<600?["Konak","Demir","Ordu","Odun"][i]:names[i])+" "+s.levels[i])
+ document.querySelector("#stats")!.textContent="Akıncı · "+s.army
+ pins.forEach((b,i)=>b.querySelector("span")!.textContent=(innerWidth<600?["Konak","Demir","Ordu","Odun"][i]:names[i])+" "+s.levels[i])
 }
 function show(title:string,body:string){
  panel.innerHTML="<h2>"+title+"</h2><p>"+body+"</p>"
@@ -68,3 +61,4 @@ document.querySelectorAll<HTMLButtonElement>(".action,aside button").forEach((b,
 document.getElementById("close")!.onclick=()=>modal.close()
 render()
 setInterval(render,1000)
+

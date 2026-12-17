@@ -2,23 +2,37 @@
 <html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ravenhold • Kuzgun Kalesi</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#06111a;color:#fff0cb;font:16px Georgia;display:grid;place-items:center;min-height:100dvh;text-align:center}
-main{position:relative;width:min(100vw,177.77dvh);aspect-ratio:16/9;background:url(/village.png) center/100% 100%;container-type:inline-size}
-button,output{font:bold 16px Georgia;color:inherit;border:1px solid #cca35d;border-radius:10px;background:linear-gradient(#374653,#111a24);box-shadow:0 3px 8px #0009;padding:12px;cursor:pointer}
-main>*{position:absolute}output{top:2.3%;width:11%;font-size:1.8cqw;padding:.3cqw;background:#211810;cursor:auto}
-button:hover{filter:brightness(1.35)}button:disabled{opacity:.55;cursor:default}
-.pin{transform:translate(-50%,-50%);padding:.32cqw .8cqw;font-size:clamp(11px,1.23cqw,21px);border-radius:24px}
-.action{bottom:0;width:14%;height:22%;background:transparent;border:none;box-shadow:none}
-.action:hover{box-shadow:inset 0 0 30px gold}
-dialog{padding:24px;background:linear-gradient(#223447,#0a131d);color:inherit;border:2px solid #d2aa66;border-radius:18px;width:min(410px,94vw);box-shadow:0 10px 40px black}
-dialog::backdrop{background:#020913aa}dialog button{width:100%;margin:4px auto}h2{margin:0;color:#ffd386}p{line-height:1.5}#close{background:none;border:none;box-shadow:none;color:#ccc}
-aside{display:none}
-@media(max-aspect-ratio:1/1){aside{display:block;padding:12px}body{display:flex;flex-direction:column;justify-content:center}aside button{margin:4px}aside p{margin:6px}.pin{padding:3px}.action{width:17%}}
-</style>
-<aside><h2>RAVENHOLD</h2><p id="stats"></p></aside>
-<main><output style="right:16%"></output><output style="right:1%"></output>
-<button class="action" style="left:0" aria-label="Baskın"></button><button class="action" style="right:0" aria-label="İnşa"></button></main>
-<aside><button>Baskın</button><button>İnşa</button><p>Geniş görünüm için telefonu yan çevir.</p></aside>
+*{box-sizing:border-box}
+body{margin:0;background:#102626;color:#ffedc3;text-align:center;font:16px Georgia;overflow:hidden;user-select:none}
+main{position:fixed;inset:0;touch-action:none;cursor:grab}
+main:active{cursor:grabbing}
+#world{position:absolute;width:1254px;height:940px;background:url(/fjord.png) center/100% 100%;transform-origin:0 0;will-change:transform}
+canvas{position:absolute;inset:0}
+button,header,nav,#stats{color:inherit;font:bold 16px Georgia;border:1px solid #daa85b;background:linear-gradient(#283b43,#101921);border-radius:10px;box-shadow:0 3px 8px #0007,inset 0 0 0 2px #101519;padding:12px}
+button{cursor:pointer;min-width:42px}
+button:hover{filter:brightness(1.24)}
+button:disabled{opacity:.5}
+header,nav,footer{position:fixed;display:flex;align-items:center;gap:10px}
+header{top:12px;left:12px;letter-spacing:3px}
+nav{right:12px;top:12px}
+footer{bottom:12px;left:12px;right:12px;justify-content:space-between;pointer-events:none}
+footer button{pointer-events:auto}
+output{color:white}
+.action{background:linear-gradient(#ac4325,#581814);padding:14px 22px;letter-spacing:1px}
+.action:last-child{background:linear-gradient(#97632a,#492c12)}
+.pin{position:absolute;transform:translate(-50%,-76%);padding:0;aspect-ratio:1;background:none;box-shadow:none;border:none;filter:drop-shadow(3px 8px 5px #10201488)}
+.pin:before{content:"";position:absolute;inset:0;background:url(/halls.png) var(--pos)/200% 200%}
+.pin:hover{filter:drop-shadow(0 0 6px #ffda75)}
+.pin span{position:absolute;white-space:nowrap;top:95%;left:50%;transform:translateX(-50%);background:#102125ed;border:1px solid #d3ac68;border-radius:15px;padding:4px 10px;font-size:14px}
+#tools{position:fixed;right:12px;top:40%;display:grid;gap:5px}
+#tools button{font-size:20px;padding:8px}
+[aria-pressed=true]{color:#79ffee;border-color:#79ffee}
+@media(max-width:650px){header{display:none}nav{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}#stats{font-size:13px;padding:9px}.action{padding:12px}#tools{right:5px}}
+dialog{padding:24px;background:linear-gradient(#223447,#0a131d);color:inherit;border:2px solid #d2aa66;border-radius:18px;width:min(410px,94vw);box-shadow:0 10px 40px black}dialog::backdrop{background:#020913aa}dialog button{width:100%;margin:4px auto}h2{margin:0;color:#ffd386}p{line-height:1.5}#close{background:none;border:none;box-shadow:none;color:#ccc}</style>
+<main><div id="world"><canvas width="1254" height="940"></canvas></div></main>
+<header>ᚱ RAVENHOLD</header>
+<nav>Odun <output></output> ◈ Demir <output></output></nav>
+<div id="tools"><button aria-label="Yakınlaştır">+</button><button aria-label="Uzaklaştır">−</button><button aria-label="Köyü ortala">⌖</button><button aria-label="Izgara" aria-pressed="false">▦</button></div>
+<footer><button class="action">Baskın</button><span id="stats"></span><button class="action">İnşa</button></footer>
 <dialog><section></section><button id="close">Köye dön</button></dialog>
 <script type="module" src="./main.ts"></script></html>
-
