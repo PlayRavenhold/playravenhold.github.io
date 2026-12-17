@@ -28,11 +28,31 @@ output{color:white}
 #tools button{font-size:20px;padding:8px}
 [aria-pressed=true]{color:#79ffee;border-color:#79ffee}
 @media(max-width:650px){header{display:none}nav{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}#stats{font-size:13px;padding:9px}.action{padding:12px}#tools{right:5px}}
-dialog{padding:24px;background:linear-gradient(#223447,#0a131d);color:inherit;border:2px solid #d2aa66;border-radius:18px;width:min(410px,94vw);box-shadow:0 10px 40px black}dialog::backdrop{background:#020913aa}dialog button{width:100%;margin:4px auto}h2{margin:0;color:#ffd386}p{line-height:1.5}#close{background:none;border:none;box-shadow:none;color:#ccc}</style>
+dialog{padding:24px;background:linear-gradient(#223447,#0a131d);color:inherit;border:2px solid #d2aa66;border-radius:18px;width:min(410px,94vw);box-shadow:0 10px 40px black}dialog::backdrop{background:#020913aa}dialog button{width:100%;margin:4px auto}h2{margin:0;color:#ffd386}p{line-height:1.5}#close{background:none;border:none;box-shadow:none;color:#ccc}#editor{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);padding:9px;background:#101e26ee;border:1px solid #daa85b;border-radius:14px;white-space:nowrap;box-shadow:0 4px 12px #0007}
+#hint{display:block;font:14px system-ui;margin-bottom:8px}
+#save{background:#206340}
+#editor button{font-size:15px;padding:10px}
+body.edit footer,body.edit #layout{display:none}
+#layout{padding:10px}
+.pin.active{opacity:.78;filter:drop-shadow(0 0 8px #4aff97)}
+.pin.blocked{filter:drop-shadow(0 0 12px red) sepia(.6) saturate(3)}
+body.edit .pin:not(.active){opacity:.76}
+body.edit .pin span{pointer-events:none}
+#world{touch-action:none;-webkit-touch-callout:none}
+@media(max-width:560px){#layout{font-size:13px;padding:8px}footer{gap:3px;left:4px;right:4px}#stats{padding:5px;font-size:12px}}
+@media(max-width:365px){#stats{display:none}}
+</style>
 <main><div id="world"><canvas width="1254" height="940"></canvas></div></main>
 <header>ᚱ RAVENHOLD</header>
 <nav>Odun <output></output> ◈ Demir <output></output></nav>
 <div id="tools"><button aria-label="Yakınlaştır">+</button><button aria-label="Uzaklaştır">−</button><button aria-label="Köyü ortala">⌖</button><button aria-label="Izgara" aria-pressed="false">▦</button></div>
-<footer><button class="action">Baskın</button><span id="stats"></span><button class="action">İnşa</button></footer>
+<footer><button class="action">Baskın</button><button id="layout">Düzenle</button><span id="stats"></span><button class="action">İnşa</button></footer>
+<div id="editor" hidden>
+<strong id="hint" role="status"></strong>
+<button id="cancel">İptal</button>
+<button id="undo">Geri al</button>
+<button id="save">Onayla</button>
+</div>
 <dialog><section></section><button id="close">Köye dön</button></dialog>
 <script type="module" src="./main.ts"></script></html>
+
