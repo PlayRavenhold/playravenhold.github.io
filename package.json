@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "scripts": {
+    "build": "tsc --noEmit --target es2022 --skipLibCheck main.ts && vite build --base=./ --outDir docs",
+    "dev": "vite"
+  }
+}
